@@ -1,0 +1,356 @@
+
+/* Main layout */
+.app {
+  min-height: 100vh;
+  padding: 30px 20px;
+  color: #263238;
+  transition: color 0.3s ease;
+}
+
+.app.dark {
+  color: #ffffff;
+}
+
+.main-content {
+  max-width: 850px;
+  margin: 35px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Header */
+.app-header {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.app-header p {
+  margin: 6px 0;
+  opacity: 0.8;
+}
+
+/* General buttons */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* Glass panels */
+.progress-section,
+.task-input,
+.task-filters,
+.task-item,
+.focus-timer {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.dark .progress-section,
+.dark .task-input,
+.dark .task-filters,
+.dark .task-item,
+.dark .focus-timer {
+  background: rgba(20, 25, 35, 0.75);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Progress */
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  height: 9px;
+  background: rgba(120, 120, 120, 0.25);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #48a58b;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+/* Task input */
+.task-input {
+  display: flex;
+  gap: 10px;
+}
+
+.task-input input,
+.task-input select {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #222;
+  font: inherit;
+}
+
+.task-input input {
+  flex: 1;
+}
+
+.task-input button {
+  background: #397f70;
+  color: white;
+}
+
+/* Filters */
+.task-filters {
+  display: flex;
+  gap: 10px;
+}
+
+.task-filters button {
+  background: rgba(120, 120, 120, 0.12);
+  color: inherit;
+}
+
+.task-filters .active-filter {
+  background: #397f70;
+  color: white;
+}
+
+/* Tasks */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.task-details {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.task-name {
+  overflow-wrap: anywhere;
+}
+
+.task-item.completed .task-name {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.priority {
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #ddd;
+  color: #333;
+}
+
+.priority.low {
+  background: #d5eadc;
+}
+
+.priority.medium {
+  background: #f5e6bd;
+}
+
+.priority.high {
+  background: #f2cece;
+}
+
+.task-item > button {
+  background: #bd5555;
+  color: white;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+}
+
+/* Focus timer */
+.focus-timer {
+  text-align: center;
+}
+
+.focus-timer h3 {
+  margin-top: 0;
+}
+
+.timer-display {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 15px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.timer-buttons button {
+  background: #397f70;
+  color: white;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .app-header {
+    align-items: flex-start;
+  }
+
+  .app-header h1 {
+    font-size: 23px;
+  }
+
+  .task-input {
+    flex-wrap: wrap;
+  }
+
+  .task-input input {
+    flex-basis: 100%;
+  }
+
+  .task-details {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.progress-section,
+.task-input,
+.task-filters,
+.task-item,
+.focus-timer,
+.app-header {
+  transition:
+    background 0.8s ease,
+    border-color 0.8s ease,
+    box-shadow 0.8s ease,
+    color 0.8s ease;
+}
+
+
+.due-date {
+  font-size: 13px;
+  margin: 8px 0;
+  opacity: 0.75;
+}
+
+.due-date.overdue {
+  color: #e05252;
+  font-weight: 700;
+  opacity: 1;
+}
+
+
+.category {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(100, 120, 160, 0.15);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+/* Focus Mode */
+
+.focus-toggle {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.focus-toggle:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.focus-active {
+  padding-top: 25px;
+}
+
+/* Pomodoro Timer Settings */
+
+.timer-settings {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.timer-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.timer-settings input {
+  width: 85px;
+  padding: 9px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.15);
+  color: inherit;
+}
+
+.timer-settings input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.session-count {
+  margin-top: 18px;
+  font-size: 14px;
+  opacity: 0.8;
+}

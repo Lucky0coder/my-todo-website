@@ -1,0 +1,67 @@
+
+/* Main background */
+.app {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+}
+
+/* Mountain wallpaper transition */
+.app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+
+  background-image: var(--wallpaper);
+  background-size: 200% 100%;
+  background-position: left center;
+  background-repeat: no-repeat;
+
+  filter: brightness(1) saturate(1);
+
+  transition:
+    background-position 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease;
+}
+
+/* Night wallpaper */
+.app.dark::before {
+  background-position: right center;
+  filter: brightness(0.75) saturate(1.15);
+}
+
+/* Stars and night overlay */
+.app::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 30% 70%, white 99%, transparent),
+    radial-gradient(1px 1px at 60% 35%, white 99%, transparent),
+    radial-gradient(2px 2px at 80% 15%, white 99%, transparent),
+    radial-gradient(1px 1px at 90% 65%, white 99%, transparent),
+    linear-gradient(
+      rgba(5, 10, 30, 0.35),
+      rgba(5, 10, 30, 0.55)
+    );
+
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+/* Fade stars in during dark mode */
+.app.dark::after {
+  opacity: 1;
+}
+
+/* Keep website content above background */
+.app > * {
+  position: relative;
+  z-index: 1;
+}
